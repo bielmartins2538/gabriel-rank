@@ -6,6 +6,11 @@
 <meta name="theme-color" content="#060914">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Rank">
 <title>Gabriel Rank</title>
 <style>
 :root{--bg:#060914;--p1:#0f1834;--p2:#0a1126;--ln:rgba(76,170,255,.28);--sys:#4cc9ff;--tx:#e9f0ff;--mut:#8796c4;--gold:#ffc94d;--ok:#35e0a1;--bad:#ff5470;--mp:#4d9cff;--vio:#9b7bff;--r:14px}
@@ -14,7 +19,7 @@ html{-webkit-font-smoothing:antialiased}
 body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 system-ui,"Segoe UI",Roboto,sans-serif;padding-bottom:84px;font-variant-numeric:tabular-nums;
  background-image:radial-gradient(900px 500px at 80% -10%,rgba(60,110,255,.16),transparent 60%),radial-gradient(700px 500px at -10% 40%,rgba(120,70,255,.10),transparent 60%);background-attachment:fixed;overscroll-behavior-y:contain}
 h3,.hd{margin:0}
-#top{position:sticky;top:0;z-index:30;padding:max(8px,env(safe-area-inset-top)) 12px 8px;background:linear-gradient(rgba(6,9,20,.96),rgba(6,9,20,.88));backdrop-filter:blur(10px);border-bottom:1px solid var(--ln)}
+#top{position:sticky;top:0;z-index:30;padding:max(8px,env(safe-area-inset-top)) 12px 8px;background:linear-gradient(rgba(6,9,20,.96),rgba(6,9,20,.88));-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--ln)}
 main{padding:10px 12px 24px;max-width:620px;margin:0 auto}
 main.tin>*{animation:tin .35s cubic-bezier(.2,.8,.2,1) both}
 main.tin>*:nth-child(2){animation-delay:.04s}main.tin>*:nth-child(3){animation-delay:.08s}main.tin>*:nth-child(4){animation-delay:.12s}main.tin>*:nth-child(n+5){animation-delay:.16s}
@@ -164,7 +169,7 @@ input[type=number]{width:96px;text-align:center}
 details{margin:8px 0}summary{cursor:pointer;padding:10px 0;color:var(--sys);letter-spacing:.1em;font-size:12px;text-transform:uppercase;font-weight:700}
 .hr{height:1px;background:rgba(255,255,255,.08);margin:10px 0}
 /* nav */
-nav{position:fixed;bottom:0;left:0;right:0;z-index:40;display:grid;grid-template-columns:repeat(6,1fr);background:rgba(8,12,28,.94);backdrop-filter:blur(12px);border-top:1px solid var(--ln);padding:6px 4px max(6px,env(safe-area-inset-bottom))}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:40;display:grid;grid-template-columns:repeat(6,1fr);background:rgba(8,12,28,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--ln);padding:6px 4px max(6px,env(safe-area-inset-bottom))}
 nav button{background:none;border:0;border-radius:12px;padding:6px 0 4px;min-height:54px;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:3px;position:relative}
 nav svg{width:24px;height:24px}
 nav button.on{color:var(--sys)}
@@ -209,7 +214,7 @@ nav .bd{position:absolute;top:3px;right:22%;width:9px;height:9px;border-radius:5
 .dhero::after{content:"";position:absolute;bottom:0;width:140px;height:24px;border-radius:50%;background:radial-gradient(ellipse,color-mix(in srgb,var(--rcol) 60%,transparent),transparent 70%)}
 .pow{text-align:center;border:1px solid var(--ln);border-radius:12px;padding:6px 4px;width:76px;background:rgba(255,255,255,.03)}.pow small{display:block;font-size:10px;letter-spacing:.14em;color:var(--mut)}.pow b{font-size:22px;color:var(--gold)}
 #sheet{position:fixed;inset:0;z-index:90;display:none}#sheet.on{display:block}
-.sbd{position:absolute;inset:0;background:rgba(2,4,12,.72);backdrop-filter:blur(3px);animation:tin .2s both}
+.sbd{position:absolute;inset:0;background:rgba(2,4,12,.72);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);animation:tin .2s both}
 .spn{position:absolute;left:0;right:0;bottom:0;max-height:86vh;overflow:auto;background:linear-gradient(180deg,#101a3c,#080d20);border:1px solid var(--ln);border-bottom:0;border-radius:20px 20px 0 0;padding:10px 14px max(16px,env(safe-area-inset-bottom));max-width:620px;margin:0 auto;animation:up .3s cubic-bezier(.2,.8,.2,1)}
 @keyframes up{from{transform:translateY(60px);opacity:0}}
 .grab{width:44px;height:5px;border-radius:3px;background:rgba(255,255,255,.2);margin:0 auto 12px}
@@ -375,7 +380,7 @@ nav .bd{display:none}nav button.hasb .bd{display:block}
 <div id="sheet"></div>
 <div id="ov"></div>
 <div id="tip" role="tooltip"></div>
-<input type="file" id="imp" accept=".json,application/json" style="display:none">
+<input type="file" id="imp" accept="application/json,.json,text/plain" style="display:none">
 <script src="quiz.js"></script>
 <script>
 /* ============ DADOS ============ */
@@ -1104,7 +1109,7 @@ function sellAll(){let t=0;Object.keys(S.mats).forEach(n=>{if(MATS[n])t+=MATS[n]
 function cfgSet(k,v){const n=parseFloat(String(v).replace(',','.'));if(n>0){S.cfg[k]=n;save();render()}}
 function mandSet(k,v){S.cfg.mand[k]=v;save();render()}
 function toggleMute(){localStorage.setItem('gr_mute',muted()?'0':'1');render()}
-function exportar(){const b=new Blob([JSON.stringify(S)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='gabriel-rank-backup-'+today()+'.json';a.click()}
+function exportar(){const nm='gabriel-rank-backup-'+today()+'.json',b=new Blob([JSON.stringify(S)],{type:'application/json'});try{const f=new File([b],nm,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:'Backup Gabriel Rank'}).catch(()=>{});return}}catch(e){}const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='gabriel-rank-backup-'+today()+'.json';a.click()}
 function importar(f){const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!o.cfg||!o.stats)throw 0;S=o;mig();applyPlan();save();rollover();save();render();toast('Backup restaurado')}catch(e){toast('Arquivo inválido')}};r.readAsText(f)}
 function resetar(){if(confirm('Apagar TUDO e recomeçar? (faça backup antes)')&&confirm('Tem certeza mesmo?')){const pl=S.plan;S=fresh();S.plan=pl;applyPlan();save();render()}}
 
