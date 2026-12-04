@@ -169,8 +169,8 @@ input[type=number]{width:96px;text-align:center}
 details{margin:8px 0}summary{cursor:pointer;padding:10px 0;color:var(--sys);letter-spacing:.1em;font-size:12px;text-transform:uppercase;font-weight:700}
 .hr{height:1px;background:rgba(255,255,255,.08);margin:10px 0}
 /* nav */
-nav{position:fixed;bottom:0;left:0;right:0;z-index:40;display:grid;grid-template-columns:repeat(6,1fr);background:rgba(8,12,28,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--ln);padding:6px 4px max(6px,env(safe-area-inset-bottom))}
-nav button{background:none;border:0;border-radius:12px;padding:6px 0 4px;min-height:54px;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:3px;position:relative}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:40;display:grid;grid-template-columns:repeat(7,1fr);background:rgba(8,12,28,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--ln);padding:6px 4px max(6px,env(safe-area-inset-bottom))}
+nav button{background:none;border:0;border-radius:12px;padding:6px 0 4px;min-height:54px;font-size:9px;letter-spacing:.02em;text-transform:uppercase;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:3px;position:relative}
 nav svg{width:24px;height:24px}
 nav button.on{color:var(--sys)}
 nav button.on svg{filter:drop-shadow(0 0 6px var(--sys))}
@@ -294,7 +294,7 @@ button.g{box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 4px 14px rgba(53,224,1
 .stat4 small{display:block;font-size:10px;letter-spacing:.14em;color:var(--mut)}.stat4 b{font-size:18px}
 /* nav com indicador deslizante */
 #navb{display:contents}
-#nind{position:absolute;top:0;left:4px;width:calc((100% - 8px)/6);height:3px;display:flex;justify-content:center;pointer-events:none;transition:transform .42s cubic-bezier(.2,.8,.2,1)}
+#nind{position:absolute;top:0;left:4px;width:calc((100% - 8px)/7);height:3px;display:flex;justify-content:center;pointer-events:none;transition:transform .42s cubic-bezier(.2,.8,.2,1)}
 #nind::before{content:"";width:28px;height:3px;border-radius:3px;background:var(--sys);box-shadow:0 0 12px var(--sys)}
 nav button svg{transition-property:transform,filter;transition-duration:.25s;transition-timing-function:cubic-bezier(.2,.8,.2,1)}
 nav button.on svg{transform:translateY(-2px) scale(1.1)}
@@ -370,6 +370,49 @@ nav .bd{display:none}nav button.hasb .bd{display:block}
 #ov .rays{position:absolute;left:50%;top:50%;width:640px;height:640px;margin:-320px 0 0 -320px;border-radius:50%;background:repeating-conic-gradient(color-mix(in srgb,var(--rc) 28%,transparent) 0 6deg,transparent 6deg 18deg);-webkit-mask:radial-gradient(circle,#000 8%,transparent 62%);mask:radial-gradient(circle,#000 8%,transparent 62%);animation:spin 26s linear infinite;pointer-events:none}
 #ov .ovc{position:relative;z-index:1}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+/* aba Livre */
+.frhero{font-size:64px;text-align:center;margin:6px 0 8px;animation:frfl 4s ease-in-out infinite}
+@keyframes frfl{50%{transform:translateY(-6px)}}
+.frc{position:relative;width:236px;max-width:78vw;aspect-ratio:1;margin:8px auto 10px}
+.frc svg{width:100%;height:100%;transform:rotate(-90deg);filter:drop-shadow(0 0 14px rgba(79,240,180,.25))}
+.frc .rb{fill:none;stroke:rgba(255,255,255,.07);stroke-width:12}
+.frc .rf{fill:none;stroke-width:12;stroke-linecap:round;transition:stroke-dashoffset .9s cubic-bezier(.2,.8,.2,1)}
+.frc .ct{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.frd{font-size:64px;font-weight:900;line-height:1;background:linear-gradient(180deg,#e9fff7,#4ff0b4);-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
+.frl{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);margin-top:2px}
+.frh{font-size:20px;font-weight:700;margin-top:8px;font-variant-numeric:tabular-nums;color:#cfe8ff}
+.sosb{background:linear-gradient(180deg,#ff8a5c,#e2533a);border-color:#ffab8a;color:#fff;font-weight:800}
+.mst{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.mst>div{border:1px solid var(--ln);border-radius:12px;padding:10px 4px;text-align:center;background:rgba(0,0,0,.25);opacity:.5;filter:grayscale(1);min-height:44px;transition-property:transform,opacity;transition-duration:.2s}
+.mst>div:active{transform:scale(.96)}
+.mst>div.on{opacity:1;filter:none;border-color:rgba(79,240,180,.5);background:rgba(79,240,180,.08)}
+.mst>div.nx{opacity:.85;filter:none;border-style:dashed;border-color:var(--sys)}
+.mst i{display:block;font-style:normal;font-size:26px}.mst b{display:block;font-size:12px;margin-top:2px}.mst small{font-size:10px;color:var(--mut)}
+.fimg{display:block;width:100%;aspect-ratio:4/3;padding:0;border:1px dashed #3a4c8a;border-radius:14px;overflow:hidden;background:rgba(0,0,0,.3)}
+.fimg.has{border-style:solid}
+.fimg img{width:100%;height:100%;object-fit:cover;display:block}
+.fimg .ph{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:6px;color:var(--mut);font-size:14px;padding:12px}
+.fimg .ph b{font-size:40px}.fimg .ph small{font-size:11px;opacity:.8}
+textarea{background:rgba(0,0,0,.4);color:var(--tx);border:1px solid #2b3a72;border-radius:10px;padding:10px;font:inherit;width:100%;min-height:110px;resize:vertical;line-height:1.5}
+textarea:focus-visible{outline:2px solid var(--sys);outline-offset:2px}
+.frcard{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin:10px 0;background:linear-gradient(90deg,rgba(79,240,180,.12),rgba(76,201,255,.06));border-color:rgba(79,240,180,.35)}
+.frcard b{color:var(--ok)}
+#sos{position:fixed;inset:0;z-index:90;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;background:rgba(5,8,20,.92);text-align:center;overflow:auto}
+#sos.on{display:flex;animation:sosin .35s ease-out}
+@keyframes sosin{from{opacity:0}}
+#sos>*{position:relative}
+#sos .sbg{position:absolute;inset:0;background-size:cover;background-position:center;filter:blur(28px) brightness(.35);transform:scale(1.2)}
+#sos .simg{max-width:min(78vw,340px);max-height:32vh;border-radius:16px;box-shadow:0 10px 40px rgba(0,0,0,.6)}
+#sos .why{font-size:18px;font-weight:700;max-width:340px;line-height:1.4;text-wrap:pretty;white-space:pre-wrap}
+.brw{position:relative;width:150px;height:150px;display:flex;align-items:center;justify-content:center;margin:6px 0}
+.brc{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,rgba(79,240,180,.55),rgba(76,201,255,.15) 70%);box-shadow:0 0 40px rgba(79,240,180,.4);animation:breath 10s ease-in-out infinite}
+@keyframes breath{0%{transform:scale(.55)}40%{transform:scale(1)}100%{transform:scale(.55)}}
+.brt{position:relative;font-weight:800;font-size:15px}
+.brt span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap}
+.brt .bi{animation:bi 10s infinite}.brt .bo{animation:bo 10s infinite}
+@keyframes bi{0%,38%{opacity:1}42%,100%{opacity:0}}
+@keyframes bo{0%,38%{opacity:0}42%,96%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.brc{animation-duration:14s}.frhero{animation:none}}
 </style>
 </head>
 <body>
@@ -380,6 +423,8 @@ nav .bd{display:none}nav button.hasb .bd{display:block}
 <div id="sheet"></div>
 <div id="ov"></div>
 <div id="tip" role="tooltip"></div>
+<div id="sos" role="dialog" aria-label="Bateu vontade"></div>
+<input type="file" id="fimg" accept="image/*" style="display:none">
 <input type="file" id="imp" accept="application/json,.json,text/plain" style="display:none">
 <script src="quiz.js"></script>
 <script>
@@ -490,7 +535,7 @@ const IC={
  code:'<path d="m8 8-5 4 5 4M16 8l5 4-5 4M14 5l-4 14"/>',
  coin:'<circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5h4a1.7 1.7 0 0 1 0 3.4h-3a1.7 1.7 0 0 0 0 3.4h4"/>',
  fire:'<path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-6 1-9z"/>',
- check:'<path d="m5 12.5 4.5 4.5L19 7.5" stroke-width="3"/>'};
+ check:'<path d="m5 12.5 4.5 4.5L19 7.5" stroke-width="3"/>',free:'<path d="M6 3h12M6 21h12M7 3v3l5 6-5 6v3M17 3v3l-5 6 5 6v3"/>'};
 const ic=(n,sw)=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="'+(sw||2)+'" stroke-linecap="round" stroke-linejoin="round">'+IC[n]+'</svg>';
 
 function crest(r){const c=RC[r],id='cr'+(uid++);return '<svg class="crest" viewBox="0 0 44 50" style="--rc:'+c+'"><defs><linearGradient id="'+id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+sh(c,.35)+'"/><stop offset="1" stop-color="'+sh(c,-.45)+'"/></linearGradient></defs><path d="M22 2 41 11v18c0 11-8 17-19 20C11 46 3 40 3 29V11z" fill="#0b1230" stroke="url(#'+id+')" stroke-width="3"/><path d="M22 7 36 14v14c0 8-6 12-14 15-8-3-14-7-14-15V14z" fill="url(#'+id+')" opacity=".28"/><text x="22" y="32" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="22" fill="'+c+'" style="filter:drop-shadow(0 0 4px '+c+')">'+r+'</text></svg>'}
@@ -769,6 +814,7 @@ const $=s=>document.querySelector(s);
 function fresh(){return{v:2,lastProc:today(),level:1,xpInto:0,coins:0,mana:20,stats:{FOR:0,AGI:0,INT:0,VIT:0},skills:{},days:{},weights:[],lostPaid:0,best:{},defeated:0,battle:null,kills:0,inv:[],equip:{},punish:[],streak:0,bestStreak:0,log:[],cons:{},mats:{},qseen:[],energy:3,enDay:'',cls:'war',clsDay:'',
 cfg:{agua:3000,prot:140,kcal:2200,estudo:30,cardio:20,passos:8000,peso0:0,pesoMeta:0,mand:{treino:true,agua:true,prot:true,quiz:true,estudo:false,cardio:false}}}}
 function mig(){S.cons=S.cons||{};S.mats=S.mats||{};S.qseen=S.qseen||[];if(S.energy==null)S.energy=3;S.enDay=S.enDay||'';S.battle=S.battle||null;S.inv=S.inv||[];S.cls=S.cls||'war';S.clsDay=S.clsDay||'';delete S.mob;
+  S.free=Object.assign({start:null,best:0,hist:[],img:'',why:'',got:[]},S.free||{});
   if(!S.gift1){S.gift1=1;S.energy=Math.min(8,(S.energy||0)+1);GIFT=true}}
 let GIFT=false;
 let S;
@@ -1138,6 +1184,7 @@ function mobTip(m,wc){const mt=MATS[m.n],k=(m.boss?1.6:1)*(m.elite?1.5:1);
    +trw('❤ Vida',Math.max(0,m.hp)+' / '+m.max)+trw('⚔ Ataque',m.atk)+(wc!=null?trw('Chance de vitória',pct(wc)):'')+trw('Recompensa','+'+Math.round(m.max/5*k)+' XP · +'+Math.round(m.max/8*k)+' 🪙')
    +(mt?trw('Drop',mt[1]+' '+mt[0]+(m.boss||m.elite?'':' (75%)')):'')+(m.boss?hint('⚠ A cada 3 turnos ele prepara um ataque pesado: defenda quando aparecer o aviso. Solta um item exclusivo.'):hint('“'+(LORE[m.n]||'')+'”'))}}
 const TIP={
+ free:a=>{const m=MS.find(x=>x.d===+a),f=S.free,ms=f.start?Date.now()-f.start:0,ok=f.got.includes(m.d)||ms>=m.d*DAY;return{t:m.e+' '+m.n,h:'<div class="big">'+(ok?'Conquistado':'Bloqueado')+'</div>'+trw('Recompensa','+'+m.x+' XP · +'+Math.round(m.x/4)+' moedas · VIT')+(!ok&&f.start?trw('Falta',durTxt(m.d*DAY-ms)):'')+'<div class="tag" style="margin-top:6px">Cada conquista paga uma vez só, mesmo se você recomeçar.</div>'}},
  xp:()=>{const nd=need(S.level),f=S.xpInto/nd,r=rankOf(S.level),ri=RANKS.indexOf(r),lock=S.level>=cap()&&S.defeated<5;
   return{t:'Experiência',h:'<div class="big">Nível '+S.level+'</div>'+tbar('xp',f*100)+trw('XP neste nível',S.xpInto+' / '+nd)+trw('Falta para o nível '+(S.level+1),Math.max(0,nd-S.xpInto)+' XP')+trw('Progresso',pct(f))
    +(ri<5?trw('Rank '+RANKS[ri+1],'no nível '+(ri+1)*10):'')+(bonus('xp')?trw('Bônus das botas','+'+bonus('xp')+'%'):'')
@@ -1206,6 +1253,7 @@ function sysmsg(ms){const mand=ms.filter(m=>m.mand);const dn=mand.filter(m=>m.do
 function hoje(){
   const dd=day(),t=today();const ms=missions(t);let h='';
   h+='<div class="sysmsg"><b>[SISTEMA]</b>'+sysmsg(ms)+'</div>';
+  if(S.free.start)h+='<button class="frcard" onclick="go(\'livre\')"><span style="font-size:26px">🕊️</span><span>Livre há <b>'+durTxt(Date.now()-S.free.start)+'</b><span class="tag" style="display:block">toque para ver seu contador</span></span></button>';
   S.punish.forEach((p,i)=>{if(!p.done)h+='<div class="pun"><b>⚠ PENALIDADE ('+p.d.split('-').reverse().slice(0,2).join('/')+')</b><div class="tag" style="margin:4px 0 10px">−'+p.loss+' XP por: '+esc(p.m.join(', '))+'. Escolha um e respire, sem prender o ar:</div><div class="row"><button class="p" onclick="punir('+i+',\'agach\')">20 agachamentos</button><button class="p" onclick="punir('+i+',\'flex\')">10 flexões</button><button class="p" onclick="punir('+i+',\'poli\')">20 polichinelos</button></div></div>'});
   h+=heroStage();
   const md=ms.filter(m=>m.mand);
@@ -1341,19 +1389,84 @@ function perfil(){
    +'<details><summary>Som e backup</summary><div class="row"><button onclick="toggleMute()">'+(muted()?'🔇 Som desligado':'🔊 Som ligado')+'</button></div><div class="tag" style="margin:10px 0">Seus dados só existem neste celular. Exporte de vez em quando e guarde o arquivo.</div><div class="row"><button class="g" onclick="exportar()">Exportar</button><button onclick="$(\'#imp\').click()">Importar</button><button class="d" onclick="resetar()">Zerar tudo</button></div></details></div>';
   return h}
 
-const TABS=[['hoje','quest','Missões'],['treino','gym','Treino'],['estudo','book','Estudo'],['dieta','food','Dieta'],['batalha','swords','Batalha'],['perfil','user','Herói']];
-const VIEWS={hoje,treino,estudo,dieta,batalha,perfil};
+/* ============ LIVRE: tempo longe do vício ============ */
+const MS=[{d:1,n:'1 dia',e:'🌱',x:50},{d:3,n:'3 dias',e:'🔥',x:80},{d:7,n:'1 semana',e:'⚔️',x:150},{d:14,n:'2 semanas',e:'🛡️',x:250},{d:30,n:'1 mês',e:'🏅',x:400},{d:60,n:'2 meses',e:'💎',x:600},{d:90,n:'3 meses',e:'👑',x:800},{d:180,n:'6 meses',e:'🐉',x:1200},{d:365,n:'1 ano',e:'⭐',x:2000}];
+const DAY=864e5;
+function durTxt(ms){ms=Math.max(0,ms);const d=Math.floor(ms/DAY),h=Math.floor(ms%DAY/36e5),m=Math.floor(ms%36e5/6e4);
+  if(d)return d+(d===1?' dia':' dias')+(h?' e '+h+' h':'');if(h)return h+' h'+(m?' e '+m+' min':'');return m+' min'}
+const hms=ms=>{ms=Math.max(0,ms)%DAY;return pad(Math.floor(ms/36e5))+':'+pad(Math.floor(ms%36e5/6e4))+':'+pad(Math.floor(ms%6e4/1e3))};
+const fmtDT=t=>{const d=new Date(t);return pad(d.getDate())+'/'+pad(d.getMonth()+1)+'/'+d.getFullYear()+' às '+pad(d.getHours())+':'+pad(d.getMinutes())};
+const toInp=t=>{const d=new Date(t);return fmt(d)+'T'+pad(d.getHours())+':'+pad(d.getMinutes())};
+const msNext=ms=>MS.find(m=>m.d*DAY>ms),msPrev=ms=>MS.filter(m=>m.d*DAY<=ms).pop();
+const FRC=2*Math.PI*100;
+function frProg(ms){const pv=msPrev(ms),nx=msNext(ms),lo=pv?pv.d*DAY:0;return nx?(ms-lo)/(nx.d*DAY-lo):1}
+function freeCheck(){const f=S.free;if(!f.start)return;const ms=Date.now()-f.start;
+  MS.forEach(m=>{if(ms>=m.d*DAY&&!f.got.includes(m.d)){f.got.push(m.d);const c=Math.round(m.x/4);gain({xp:m.x,coins:c,stat:'VIT'});logm('Conquista de liberdade: '+m.n);sfx('level');vib([60,40,120]);
+    overlay('<div style="font-size:84px">'+m.e+'</div><h2>'+m.n.toUpperCase()+'</h2><p>de liberdade!<br>+'+m.x+' XP · +'+c+' moedas<br>Cada dia conta. Continue.</p>','#4ff0b4');save()}})}
+function freeStart(t){const f=S.free;f.start=t||Date.now();save();sfx('ok');toast('🕊️ Contagem iniciada. Você consegue.');render(true)}
+function freeStartAt(id){const v=$('#'+id).value,t=v?new Date(v).getTime():NaN;if(!(t>0)||t>Date.now())return toast('Escolha uma data e hora que já passou');
+  if(S.free.start&&t!==S.free.start){S.free.start=t;save();toast('Data de início ajustada');render();return}freeStart(t)}
+function freeReset(){const f=S.free;if(!f.start)return;if(!confirm('Recomeçar a contagem do zero?\nSeu recorde e suas conquistas continuam guardados.'))return;
+  const dur=Date.now()-f.start;f.best=Math.max(f.best||0,dur);f.hist.unshift({t:Date.now(),dur});f.hist=f.hist.slice(0,30);f.start=Date.now();save();
+  toast('Recomeçar faz parte. Você ficou '+durTxt(dur)+'. Bora de novo 💪');render(true)}
+function freeWhy(v){S.free.why=String(v).slice(0,400);save()}
+function freeImg(file){if(!file)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{
+    const M=720,k=Math.min(1,M/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
+    c.getContext('2d').drawImage(im,0,0,c.width,c.height);const old=S.free.img;S.free.img=c.toDataURL('image/jpeg',.78);
+    try{localStorage.setItem(KEY,JSON.stringify(S));toast('🖼️ Imagem salva neste aparelho')}catch(e){S.free.img=old;save();toast('Imagem grande demais, tente outra')}render()};
+  im.onerror=()=>toast('Não consegui abrir essa imagem');im.src=r.result};r.readAsDataURL(file)}
+function freeImgDel(){if(!confirm('Remover a imagem?'))return;S.free.img='';save();render()}
+function sos(){const f=S.free,el=$('#sos');
+  el.innerHTML=(f.img?'<div class="sbg" style="background-image:url(\''+f.img+'\')"></div><img class="simg" src="'+f.img+'" alt="Sua imagem de motivação">':'<div style="font-size:64px">🕊️</div>')
+   +'<div class="why">'+(f.why?esc(f.why):'Lembre do porquê você começou.')+'</div>'
+   +(f.start?'<div class="tag">Você está livre há <b style="color:var(--ok)">'+durTxt(Date.now()-f.start)+'</b>. A vontade passa em poucos minutos.</div>':'')
+   +'<div class="brw"><div class="brc"></div><div class="brt"><span class="bi">Inspire</span><span class="bo">Solte devagar</span></div></div>'
+   +'<div class="tag" style="max-width:320px;text-wrap:pretty">Respire junto com o círculo, sem prender o ar. Depois beba um copo d’água, saia de onde está ou mande mensagem para alguém.</div>'
+   +'<button class="g" style="margin-top:18px;min-width:220px" onclick="sosClose()">Passou, estou bem 💪</button>';
+  el.className='on';sfx('heal')}
+function sosClose(){$('#sos').className='';$('#sos').innerHTML='';claim('sos',{xp:20,stat:'VIT',coins:5},'💪 Você resistiu! +20 XP');save();render()}
+let FT=null;
+function freeTick(){const f=S.free,el=$('#fd');if(tab!=='livre'||!f.start||!el){clearInterval(FT);FT=null;return}
+  const ms=Date.now()-f.start;if(+el.dataset.d!==Math.floor(ms/DAY)||MS.some(m=>ms>=m.d*DAY&&!f.got.includes(m.d))){render();return}
+  $('#fh').textContent=hms(ms);const nx=msNext(ms),n=$('#fnx');if(nx&&n)n.textContent=durTxt(nx.d*DAY-ms);
+  const r=$('#frr');if(r)r.style.strokeDashoffset=FRC*(1-frProg(ms))}
+function livre(){const f=S.free;let h='';
+  if(!f.start){
+    h+='<div class="win"><div class="hd">Liberdade<small>só você sabe do quê</small></div><div class="frhero">🕊️</div><p class="tag" style="text-align:center;font-size:14px;margin:0 0 14px">Conte o tempo longe do que te prende. Não precisa dizer o que é: tudo fica só neste aparelho.</p>'
+     +'<button class="p" style="width:100%" onclick="freeStart()">Começar agora</button>'
+     +'<div class="tag" style="margin:14px 0 6px">Já parou antes? Informe desde quando:</div><div class="row" style="flex-wrap:nowrap"><input type="datetime-local" id="fst" max="'+toInp(Date.now())+'"><button onclick="freeStartAt(\'fst\')">OK</button></div></div>';
+  }else{
+    const ms=Date.now()-f.start,d=Math.floor(ms/DAY),nx=msNext(ms),best=Math.max(f.best||0,ms);
+    h+='<div class="win"><div class="hd">Tempo livre<small>desde '+fmtDT(f.start)+'</small></div>'
+     +'<div class="frc"><svg viewBox="0 0 236 236"><defs><linearGradient id="frg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4cc9ff"/><stop offset="1" stop-color="#4ff0b4"/></linearGradient></defs><circle class="rb" cx="118" cy="118" r="100"/><circle class="rf" id="frr" cx="118" cy="118" r="100" stroke="url(#frg)" stroke-dasharray="'+FRC.toFixed(1)+'" data-k="frr" data-to="'+(frProg(ms)*100).toFixed(2)+'" data-p="r" data-c="'+FRC.toFixed(1)+'"/></svg>'
+     +'<div class="ct"><div class="frd" id="fd" data-d="'+d+'">'+d+'</div><div class="frl">'+(d===1?'dia':'dias')+'</div><div class="frh" id="fh">'+hms(ms)+'</div></div></div>'
+     +'<div class="tag" style="text-align:center">'+(nx?'Próxima conquista: <b style="color:var(--tx)">'+nx.e+' '+nx.n+'</b> · faltam <b id="fnx" style="color:var(--ok)">'+durTxt(nx.d*DAY-ms)+'</b>':'👑 Todas as conquistas. Lenda.')+'</div>'
+     +'<div class="row" style="margin-top:14px;flex-wrap:nowrap"><button class="sosb" style="flex:1" onclick="sos()">🆘 Bateu vontade</button><button class="d" onclick="freeReset()">Recomecei</button></div></div>';
+    h+='<div class="win"><div class="hd">Conquistas<small>'+f.got.length+'/'+MS.length+'</small></div><div class="mst">'+MS.map(m=>{const on=f.got.includes(m.d)||ms>=m.d*DAY;return '<div class="'+(on?'on':nx===m?'nx':'')+'" data-tip="free:'+m.d+'"><i>'+m.e+'</i><b>'+m.n+'</b><small>'+(on?'conquistado':'+'+m.x+' XP')+'</small></div>'}).join('')+'</div></div>';
+  }
+  h+='<div class="win"><div class="hd">Meu motivo<small>fica só neste aparelho</small></div>'
+   +'<button class="fimg'+(f.img?' has':'')+'" onclick="$(\'#fimg\').click()" aria-label="'+(f.img?'Trocar imagem':'Escolher imagem')+'">'+(f.img?'<img src="'+f.img+'" alt="Sua imagem de motivação">':'<span class="ph"><b>🖼️</b>Toque para escolher uma imagem<small>uma foto, alguém que você ama, um objetivo</small></span>')+'</button>'
+   +(f.img?'<div class="row" style="margin-top:8px"><button style="flex:1" onclick="$(\'#fimg\').click()">Trocar imagem</button><button class="d" onclick="freeImgDel()">Remover</button></div>':'')
+   +'<div class="tag" style="margin:12px 0 6px">Por que você quer deixar isso para trás?</div><textarea maxlength="400" placeholder="Escreva para o você do futuro, que vai ler isso num momento difícil." oninput="freeWhy(this.value)">'+esc(f.why||'')+'</textarea></div>';
+  if(f.start||f.hist.length){const best=Math.max(f.best||0,f.start?Date.now()-f.start:0);
+    h+='<div class="win"><div class="hd">Histórico</div><div class="stats" style="margin-top:0"><div><span class="tag">RECORDE</span><b style="font-size:16px">'+durTxt(best)+'</b></div><div><span class="tag">RECOMEÇOS</span><b>'+f.hist.length+'</b></div></div>'
+     +(f.hist.length?'<div class="lg" style="margin-top:8px">'+f.hist.slice(0,8).map(x=>fmtDT(x.t).split(' às ')[0]+' · durou '+durTxt(x.dur)).join('<br>')+'</div>':'')
+     +(f.start?'<details><summary>Ajustar data de início</summary><div class="row" style="flex-wrap:nowrap"><input type="datetime-local" id="fst2" value="'+toInp(f.start)+'" max="'+toInp(Date.now())+'"><button onclick="freeStartAt(\'fst2\')">Salvar</button></div></details>':'')+'</div>';}
+  return h}
+const TABS=[['hoje','quest','Missões'],['treino','gym','Treino'],['estudo','book','Estudo'],['dieta','food','Dieta'],['livre','free','Livre'],['batalha','swords','Batalha'],['perfil','user','Herói']];
+const VIEWS={hoje,treino,estudo,dieta,livre,batalha,perfil};
 function render(anim){
-  checkClass();topbar();
+  freeCheck();checkClass();topbar();
   hideTip();navUpd();
   const v=$('#view');v.className=anim?'tin':'';
   v.innerHTML=(VIEWS[tab]||hoje)();
-  applyAnims();countUps();flushFx();flushBFx();const ch=document.querySelector('.chips .on');if(ch)ch.scrollIntoView({inline:'center',block:'nearest'})}
+  applyAnims();countUps();flushFx();flushBFx();if(tab==='livre'&&S.free.start&&!FT)FT=setInterval(freeTick,1000);const ch=document.querySelector('.chips .on');if(ch)ch.scrollIntoView({inline:'center',block:'nearest'})}
 function navInit(){$('#nav').innerHTML='<div id="navb">'+TABS.map(t=>'<button data-t="'+t[0]+'" onclick="go(\''+t[0]+'\')" aria-label="'+t[2]+'">'+ic(t[1])+t[2]+'<span class="bd"></span></button>').join('')+'</div><i id="nind"></i>'}
 function navUpd(){const pend=S.punish.some(p=>!p.done);let idx=0;document.querySelectorAll('#navb button').forEach((b,i)=>{const t=b.dataset.t,on=t===tab;b.classList.toggle('on',on);if(on)idx=i;b.classList.toggle('hasb',(t==='hoje'&&pend)||(t==='batalha'&&!!S.battle))});$('#nind').style.transform='translateX('+idx*100+'%)'}
 navInit();load();rollover();if(S.battle&&S.battle.over)endBattle();save();render(true);
 if(GIFT)setTimeout(()=>{toast('⚡ Presente: +1 de energia para a sua primeira batalha!');sfx('coin')},700);
 if(!localStorage.getItem('gr_tiph')){localStorage.setItem('gr_tiph','1');setTimeout(()=>toast('👆 Dica: toque nas barras, monstros e itens para ver detalhes'),GIFT?1400:900)}
+$('#fimg').addEventListener('change',e=>{freeImg(e.target.files[0]);e.target.value=''});
 $('#imp').addEventListener('change',e=>{if(e.target.files[0])importar(e.target.files[0]);e.target.value=''});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){rollover();save();render()}});
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
